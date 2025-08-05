@@ -50,7 +50,6 @@ export class FormularioActoresComponent implements OnInit{
     return '';
   }
 
-
   obtenerErrorCampoFechaNaciemiento(){
     let campo = this.form.controls.fechaNacimiento;
 
