@@ -1,0 +1,20 @@
+@if (!listado) {
+  <div>
+  <img src="loading.gif" />
+  </div>
+}@else if (listado.length === 0) {
+
+    <div #nada>
+        <ng-content select="[vacio]"></ng-content>
+    </div>
+
+    @if (!nada.innerHTML.trim()) {
+        <div>
+        <p>No hay elemntos para mostrar</p>
+        </div>
+    }
+
+  
+}@else {
+  <ng-content select="[contenido]"></ng-content>
+}

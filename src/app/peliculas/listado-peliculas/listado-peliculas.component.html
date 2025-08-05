@@ -1,0 +1,37 @@
+<!-- <input type="file" style="display: none;" #cargadorArchivos>
+<button (click)="cargadorArchivos.click()">Cargar archivo</button> -->
+
+<button (click)="agregarPelicula()">Agregar Pelicula</button>
+
+<app-listado-generico [listado]="peliculas">
+  <!-- <ng-container vacio>
+    <span style="color: red;">No hay peliculas para ti</span>
+  </ng-container> -->
+
+  <ng-container contenido>
+    <div class="peliculas-contenedor">
+      @for (pelicula of peliculas; track $index) {
+      <div class="contenedor-pelicula">
+        <a>
+          @if (pelicula.poster) {
+          <img [ngSrc]="pelicula.poster" [priority]="$index === 0" width="169" height="250">
+          }@else {
+          <img src="default.jpg" width="169" height="250">
+          }
+        </a>
+        <div>
+          <p>{{pelicula.titulo | uppercase}}</p>
+          <div>
+            <a mat-flat-button>Editar</a>
+            <button mat-flat-button type="button" (click)="remover(pelicula)" class="warn">
+              <mat-icon>delete</mat-icon>
+              Borrar
+            </button>
+          </div>
+        </div>
+      </div>
+      }
+    </div>
+
+  </ng-container>
+</app-listado-generico>
