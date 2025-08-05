@@ -5,10 +5,11 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { primeraLetraMayuscula } from '../../compartidos/funciones/validaciones';
 import { GeneroCreacionDTO, GeneroDTO } from '../generos';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-formulario-genero',
-  imports: [MatButtonModule, MatFormFieldModule, ReactiveFormsModule, MatInputModule],
+  imports: [MatButtonModule, MatFormFieldModule, ReactiveFormsModule, MatInputModule, RouterLink],
   templateUrl: './formulario-genero.component.html',
   styleUrl: './formulario-genero.component.css'
 })
