@@ -12,7 +12,7 @@ export class EditarCineComponent {
   @Input({transform: numberAttribute})
   id!:number;
 
-  cine: CineDTO = {id:2, nombre: "Cinepolis"};
+  cine: CineDTO = {id:2, nombre: "Cinepolis", latitud: 14.588461552101474, longitud: -90.55164894463778};
 
   guardarCambios(cine: CineCreacionDTO){
     console.log('Editando cine', cine);

@@ -1,31 +1,40 @@
 import { Component, EventEmitter, inject, Input, OnInit, Output } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { RouterLink } from '@angular/router';
 import { CineCreacionDTO, CineDTO } from '../cines';
+import { MapaComponent } from "../../compartidos/componentes/mapa/mapa.component";
+import { Coordenada } from '../../compartidos/componentes/mapa/Coordenada';
 
 @Component({
   selector: 'app-formulario-cines',
-  imports: [MatButtonModule, RouterLink, MatFormFieldModule, ReactiveFormsModule, MatInputModule],
+  imports: [MatButtonModule, RouterLink, MatFormFieldModule, ReactiveFormsModule, MatInputModule, MapaComponent],
   templateUrl: './formulario-cines.component.html',
   styleUrl: './formulario-cines.component.css'
 })
 export class FormularioCinesComponent implements OnInit{
   ngOnInit(): void {
-    if(this.modelo !== undefined)
+    if(this.modelo !== undefined){
       this.form.patchValue(this.modelo);
+      this.coordenadasIniciales.push({latitud: this.modelo.latitud, longitud: this.modelo.longitud});
+    }
   }
-  private formBuilder = inject(FormBuilder);
 
   @Input()
   modelo?: CineDTO;
 
   @Output() posteoFormulario = new EventEmitter<CineCreacionDTO>();
 
+  coordenadasIniciales: Coordenada[] = [];
+
+  private formBuilder = inject(FormBuilder);
+
   form = this.formBuilder.group({
-    nombre: ['',{validators: [Validators.required]}]
+    nombre: ['',{validators: [Validators.required]}],
+    latitud: new FormControl<number|null>(null, [Validators.required]),
+    longitud: new FormControl<number|null>(null, [Validators.required])
   });
 
   obtenerErrorCampoNombre(){
@@ -35,6 +44,10 @@ export class FormularioCinesComponent implements OnInit{
       return 'El campo Nombre es requerido';
     }
     return '';
+  }
+
+  coordenadaSeleccionada(coordenada: Coordenada){
+    this.form.patchValue(coordenada);
   }
 
   guardarCambios(){
