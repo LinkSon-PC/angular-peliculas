@@ -1,4 +1,4 @@
-import { Component, ViewChild} from '@angular/core';
+import { Component, Input, ViewChild} from '@angular/core';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatAutocompleteModule, MatAutocompleteSelectedEvent } from '@angular/material/autocomplete'
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -25,6 +25,7 @@ export class AutocompleteActoresComponent {
     {id:3, nombre:'Samuel L. Jackson', personaje:'', foto:'https://ca-times.brightspotcdn.com/dims4/default/49b132f/2147483647/strip/true/crop/2048x1152+0+0/resize/1200x675!/quality/75/?url=https%3A%2F%2Fcalifornia-times-brightspot.s3.amazonaws.com%2Fc2%2Ff9%2F7635229409d65f508c014a3a8be6%2Fla-1487361005-kzxrybfvn0-snap-photo'}
   ];
 
+  @Input({required: true})
   actoresSeleccionados: actorAutoCompleteDTO[] = [];
 
   columnasAMostrar = ['imagen','nombre','personaje','acciones'];
