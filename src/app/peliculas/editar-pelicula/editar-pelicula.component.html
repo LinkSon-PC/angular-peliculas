@@ -1,3 +1,10 @@
 <h2>Editar película</h2>
 
-<app-formulario-peliculas [modelo]="pelicula" (posteoFormulario)="guardarCambios($event)"></app-formulario-peliculas>
+<app-formulario-peliculas 
+    [modelo]="pelicula"
+    (posteoFormulario)="guardarCambios($event)"
+    [cinesNoSeleccionados]="cinesNoSeleccionados"
+    [cinesSeleccionados]="cinesSeleccionados"
+    [generosSeleccionados]="generosSeleccionados"
+    [generosNoSeleccionados]="generosNoSeleccionados">
+</app-formulario-peliculas>

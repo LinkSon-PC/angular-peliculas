@@ -8,10 +8,12 @@ import { RouterLink } from '@angular/router';
 import { InputImgComponent } from '../../compartidos/componentes/input-img/input-img.component';
 import { PeliculaCreacionDTO, PeliculaDTO } from '../peliculas';
 import moment from 'moment';
+import { SelectorMultipleDTO } from '../../compartidos/componentes/selector-multiple/SelectorMultipleModelo';
+import { SelectorMultipleComponent } from "../../compartidos/componentes/selector-multiple/selector-multiple.component";
 
 @Component({
   selector: 'app-formulario-peliculas',
-  imports: [MatButtonModule, MatFormFieldModule, ReactiveFormsModule, MatInputModule, RouterLink, MatDatepickerModule, InputImgComponent],
+  imports: [MatButtonModule, MatFormFieldModule, ReactiveFormsModule, MatInputModule, RouterLink, MatDatepickerModule, InputImgComponent, SelectorMultipleComponent],
   templateUrl: './formulario-peliculas.component.html',
   styleUrl: './formulario-peliculas.component.css'
 })
@@ -22,6 +24,18 @@ export class FormularioPeliculasComponent implements OnInit{
       this.form.patchValue(this.modelo);
     }
   }
+
+  @Input({required: true})
+  generosNoSeleccionados!: SelectorMultipleDTO[];
+  
+  @Input({required: true})
+  generosSeleccionados!: SelectorMultipleDTO[];
+  
+  @Input({required: true})
+  cinesNoSeleccionados!: SelectorMultipleDTO[];
+  
+  @Input({required: true})
+  cinesSeleccionados!: SelectorMultipleDTO[];
 
   @Input()
   modelo?: PeliculaDTO;
@@ -49,6 +63,8 @@ export class FormularioPeliculasComponent implements OnInit{
     const pelicula = this.form.value as PeliculaCreacionDTO;
 
     pelicula.fechaLanzamiento = moment(pelicula.fechaLanzamiento).toDate();
+    pelicula.generosIds = this.generosSeleccionados.map(val => val.llave);
+    pelicula.cinesIds = this.cinesSeleccionados.map(val => val.llave);
 
     this.posteoFormulario.emit(pelicula);
   }

@@ -1,6 +1,7 @@
 import { Component, Input, numberAttribute } from '@angular/core';
 import { PeliculaCreacionDTO, PeliculaDTO } from '../peliculas';
 import { FormularioPeliculasComponent } from "../formulario-peliculas/formulario-peliculas.component";
+import { SelectorMultipleDTO } from '../../compartidos/componentes/selector-multiple/SelectorMultipleModelo';
 
 @Component({
   selector: 'app-editar-pelicula',
@@ -9,6 +10,22 @@ import { FormularioPeliculasComponent } from "../formulario-peliculas/formulario
   styleUrl: './editar-pelicula.component.css'
 })
 export class EditarPeliculaComponent {
+  generosSeleccionados:SelectorMultipleDTO[] = [
+    {llave: 2, valor: 'Acción'}
+  ];
+  generosNoSeleccionados:SelectorMultipleDTO[] = [
+    {llave: 1, valor: 'Drama'},
+    {llave: 3, valor: 'Comedia'}
+  ];
+
+  cinesSeleccionados:SelectorMultipleDTO[] = [
+    {llave: 2, valor: 'CineMark'}
+  ];
+  cinesNoSeleccionados:SelectorMultipleDTO[] = [
+    {llave: 1, valor: 'Cinepolis'},
+    {llave: 3, valor: 'CineStar'}
+  ];
+
   @Input({transform: numberAttribute})
   id!:number;
 
