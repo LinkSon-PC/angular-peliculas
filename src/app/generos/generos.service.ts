@@ -1,8 +1,10 @@
 import { inject, Injectable } from '@angular/core';
 import { GeneroCreacionDTO, GeneroDTO } from './generos';
 import { Observable } from 'rxjs';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpResponse } from '@angular/common/http';
 import { environment } from '../../environments/environment';
+import { PaginacionDTO } from '../compartidos/modelos/PaginacionDTO';
+import { construirQueryParams } from '../compartidos/funciones/construirQueryParams';
 
 @Injectable({
   providedIn: 'root'
@@ -14,11 +16,24 @@ export class GenerosService {
 
   constructor() { }
 
-  public obtenerTodos(): Observable<GeneroDTO[]>{
-    return this.http.get<GeneroDTO[]>(this.urlBase);
+  public obtenerTodosPaginado(paginacion:PaginacionDTO): Observable<HttpResponse<GeneroDTO[]>>{
+    let queryParams = construirQueryParams(paginacion)
+    return this.http.get<GeneroDTO[]>(this.urlBase, {params: queryParams, observe: 'response'});
+  }
+
+  public ObtenerPorId(id:number): Observable<GeneroDTO>{
+    return this.http.get<GeneroDTO>(`${this.urlBase}/${id}`);
+  }
+
+  public actualizar(id:number, genero:GeneroCreacionDTO){
+    return this.http.put(`${this.urlBase}/${id}`,genero);
   }
 
   public crear(genero: GeneroCreacionDTO){
     return this.http.post(this.urlBase, genero);
+  }
+  
+  public borrar(id: number){
+    return this.http.delete(`${this.urlBase}/${id}`);
   }
 }

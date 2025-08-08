@@ -4,11 +4,14 @@ import { RouterLink } from '@angular/router';
 import { GenerosService } from '../generos.service';
 import { GeneroDTO } from '../generos';
 import { MatTableModule } from '@angular/material/table';
+import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { ListadoGenericoComponent } from '../../compartidos/componentes/listado-generico/listado-generico.component';
+import { HttpResponse } from '@angular/common/http';
+import { PaginacionDTO } from '../../compartidos/modelos/PaginacionDTO';
 
 @Component({
   selector: 'app-indice-generos',
-  imports: [RouterLink, MatButtonModule, MatTableModule, ListadoGenericoComponent],
+  imports: [RouterLink, MatButtonModule, MatTableModule, ListadoGenericoComponent, MatPaginatorModule],
   templateUrl: './indice-generos.component.html',
   styleUrl: './indice-generos.component.css'
 })
@@ -16,11 +19,30 @@ export class IndiceGenerosComponent {
   generosService = inject(GenerosService);
   generos!:GeneroDTO[];
   columnasAMostrar = ['id','nombre','acciones'];
+  paginacion: PaginacionDTO = {pagina:1, recordsPorPagina:5};
+  cantidadTotalRegistros!:number;
 
   constructor(){
-    this.generosService.obtenerTodos().subscribe(generos =>{
-      console.log(generos);
-      this.generos=generos;
+    this.cargarRegistros();
+  }
+
+  cargarRegistros(){
+    this.generosService.obtenerTodosPaginado(this.paginacion).subscribe((response: HttpResponse<GeneroDTO[]>) =>{
+      this.generos=response.body as GeneroDTO[];
+      const cabecera = response.headers.get("cantidad-total-registros") as string;
+      this.cantidadTotalRegistros = parseInt(cabecera,10);
     });
+  }
+
+  actualizarPaginacion(datos: PageEvent){
+    this.paginacion = {pagina: datos.pageIndex +1, recordsPorPagina: datos.pageSize};
+    this.cargarRegistros();
+  }
+
+  borrar(id:number){
+    this.generosService.borrar(id).subscribe(() => {
+      this.paginacion = {pagina:1, recordsPorPagina:5};
+      this.cargarRegistros();
+    })
   }
 }
