@@ -8,10 +8,11 @@ import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { ListadoGenericoComponent } from '../../compartidos/componentes/listado-generico/listado-generico.component';
 import { HttpResponse } from '@angular/common/http';
 import { PaginacionDTO } from '../../compartidos/modelos/PaginacionDTO';
+import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 
 @Component({
   selector: 'app-indice-generos',
-  imports: [RouterLink, MatButtonModule, MatTableModule, ListadoGenericoComponent, MatPaginatorModule],
+  imports: [RouterLink, MatButtonModule, MatTableModule, ListadoGenericoComponent, MatPaginatorModule, SweetAlert2Module],
   templateUrl: './indice-generos.component.html',
   styleUrl: './indice-generos.component.css'
 })
@@ -41,7 +42,7 @@ export class IndiceGenerosComponent {
 
   borrar(id:number){
     this.generosService.borrar(id).subscribe(() => {
-      this.paginacion = {pagina:1, recordsPorPagina:5};
+      this.paginacion.pagina = 1;
       this.cargarRegistros();
     })
   }
