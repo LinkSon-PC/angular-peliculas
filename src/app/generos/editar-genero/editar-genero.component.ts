@@ -18,7 +18,7 @@ export class EditarGeneroComponent implements OnInit{
   private generosService = inject(GenerosService);
 
   ngOnInit(): void {
-    this.generosService.ObtenerPorId(this.id).subscribe((genero) =>{
+    this.generosService.obtenerPorId(this.id).subscribe((genero) =>{
       this.genero = genero;
     })
   }
