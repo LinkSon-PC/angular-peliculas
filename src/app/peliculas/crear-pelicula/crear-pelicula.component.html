@@ -1,11 +1,11 @@
 <h2>Crear película</h2>
-
-<app-formulario-peliculas 
-    (posteoFormulario)="guardarCambios($event)"
-    [cinesNoSeleccionados]="cinesNoSeleccionados"
-    [cinesSeleccionados]="cinesSeleccionados"
-    [generosSeleccionados]="generosSeleccionados"
-    [generosNoSeleccionados]="generosNoSeleccionados"
-    [actoresSeleccionados]="actoresSeleccionados"
-    >
+@if(cinesNoSeleccionados){
+<app-mostrar-errores [errores]="errores"></app-mostrar-errores>
+<app-formulario-peliculas (posteoFormulario)="guardarCambios($event)" [cinesNoSeleccionados]="cinesNoSeleccionados"
+    [cinesSeleccionados]="cinesSeleccionados" [generosSeleccionados]="generosSeleccionados"
+    [generosNoSeleccionados]="generosNoSeleccionados" [actoresSeleccionados]="actoresSeleccionados">
 </app-formulario-peliculas>
+}
+@else {
+<app-cargando></app-cargando>
+}
