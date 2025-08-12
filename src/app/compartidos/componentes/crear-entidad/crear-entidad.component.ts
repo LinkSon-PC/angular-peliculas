@@ -4,7 +4,6 @@ import { IServicioCRUD } from '../../interfaces/IServicioCRUD';
 import { extraerErrores } from '../../funciones/extraerErrores';
 import { Router } from '@angular/router';
 import { MostrarErroresComponent } from "../mostrar-errores/mostrar-errores.component";
-import { FormularioGeneroComponent } from "../../../generos/formulario-genero/formulario-genero.component";
 
 @Component({
   selector: 'app-crear-entidad',
