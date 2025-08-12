@@ -1,20 +1,22 @@
 import { Component, Input, numberAttribute } from '@angular/core';
 import { FormularioCinesComponent } from "../formulario-cines/formulario-cines.component";
 import { CineCreacionDTO, CineDTO } from '../cines';
+import { SERVICIO_CRUD_TOKEN } from '../../compartidos/proveedores/proveedores';
+import { CinesService } from '../cines.service';
+import { EditarEntidadComponent } from "../../compartidos/componentes/editar-entidad/editar-entidad.component";
 
 @Component({
   selector: 'app-editar-cine',
-  imports: [FormularioCinesComponent],
+  imports: [EditarEntidadComponent],
   templateUrl: './editar-cine.component.html',
-  styleUrl: './editar-cine.component.css'
+  styleUrl: './editar-cine.component.css',
+    providers: [
+      {provide: SERVICIO_CRUD_TOKEN, useClass: CinesService}
+    ]
 })
 export class EditarCineComponent {
   @Input({transform: numberAttribute})
   id!:number;
-
-  cine: CineDTO = {id:2, nombre: "Cinepolis", latitud: 14.588461552101474, longitud: -90.55164894463778};
-
-  guardarCambios(cine: CineCreacionDTO){
-    console.log('Editando cine', cine);
-  }
+  
+  formularioCInes = FormularioCinesComponent;
 }
