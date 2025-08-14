@@ -12,6 +12,7 @@ import { EditarActorComponent } from './actores/editar-actor/editar-actor.compon
 import { EditarCineComponent } from './cines/editar-cine/editar-cine.component';
 import { EditarPeliculaComponent } from './peliculas/editar-pelicula/editar-pelicula.component';
 import { FiltroPeliculasComponent } from './peliculas/filtro-peliculas/filtro-peliculas.component';
+import { DetallePeliculasComponent } from './peliculas/detalle-peliculas/detalle-peliculas.component';
 
 export const routes: Routes = [
     {
@@ -65,6 +66,10 @@ export const routes: Routes = [
     {
         path: 'peliculas/filtrar',
         component: FiltroPeliculasComponent
+    },
+    {
+        path: 'peliculas/:id',
+        component: DetallePeliculasComponent
     },
     {
         path: '**',

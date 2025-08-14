@@ -7,7 +7,10 @@ export interface PeliculaDTO{
     titulo:string;
     fechaLanzamiento:Date;
     trailer:string;
-    poster:string;
+    poster?:string;
+    generos?:GeneroDTO[];
+    cines?:CineDTO[];
+    actores?:actorAutoCompleteDTO[];
 }
 
 export interface PeliculaCreacionDTO{

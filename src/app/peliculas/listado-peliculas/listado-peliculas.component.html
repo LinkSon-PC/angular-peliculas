@@ -12,7 +12,7 @@
     <div class="peliculas-contenedor">
       @for (pelicula of peliculas; track $index) {
       <div class="contenedor-pelicula">
-        <a>
+        <a [routerLink]="['/peliculas', pelicula.id]">
           @if (pelicula.poster) {
           <img [ngSrc]="pelicula.poster" [priority]="$index === 0" width="169" height="250">
           }@else {
@@ -20,7 +20,7 @@
           }
         </a>
         <div>
-          <p>{{pelicula.titulo | uppercase}}</p>
+          <a  [routerLink]="['/peliculas', pelicula.id]">{{pelicula.titulo | uppercase}}</a>
           <div>
             <a mat-flat-button [routerLink]="['/peliculas/editar', pelicula.id]">Editar</a>
             <button mat-flat-button type="button" (confirm)="borrar(pelicula.id)" class="warn"
