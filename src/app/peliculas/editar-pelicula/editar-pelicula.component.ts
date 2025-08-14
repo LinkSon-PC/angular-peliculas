@@ -1,42 +1,66 @@
-import { Component, Input, numberAttribute } from '@angular/core';
+import { Component, inject, Input, model, numberAttribute, OnInit } from '@angular/core';
 import { PeliculaCreacionDTO, PeliculaDTO } from '../peliculas';
 import { FormularioPeliculasComponent } from "../formulario-peliculas/formulario-peliculas.component";
 import { SelectorMultipleDTO } from '../../compartidos/componentes/selector-multiple/SelectorMultipleModelo';
 import { actorAutoCompleteDTO } from '../../actores/actores';
+import { PeliculasService } from '../peliculas.service';
+import { Router } from '@angular/router';
+import { extraerErrores } from '../../compartidos/funciones/extraerErrores';
+import { CargandoComponent } from "../../compartidos/componentes/cargando/cargando.component";
+import { MostrarErroresComponent } from "../../compartidos/componentes/mostrar-errores/mostrar-errores.component";
 
 @Component({
   selector: 'app-editar-pelicula',
-  imports: [FormularioPeliculasComponent],
+  imports: [FormularioPeliculasComponent, CargandoComponent, MostrarErroresComponent],
   templateUrl: './editar-pelicula.component.html',
   styleUrl: './editar-pelicula.component.css'
 })
-export class EditarPeliculaComponent {
-  generosSeleccionados:SelectorMultipleDTO[] = [
-    {llave: 2, valor: 'Acción'}
-  ];
-  generosNoSeleccionados:SelectorMultipleDTO[] = [
-    {llave: 1, valor: 'Drama'},
-    {llave: 3, valor: 'Comedia'}
-  ];
+export class EditarPeliculaComponent implements OnInit{
 
-  cinesSeleccionados:SelectorMultipleDTO[] = [
-    {llave: 2, valor: 'CineMark'}
-  ];
-  cinesNoSeleccionados:SelectorMultipleDTO[] = [
-    {llave: 1, valor: 'Cinepolis'},
-    {llave: 3, valor: 'CineStar'}
-  ];
+  ngOnInit(): void {
+    this.peliculasService.actualizarGet(this.id).subscribe(modelo => {
+      this.pelicula = modelo.pelicula;
+      this.actoresSeleccionados = modelo.actores;
+      this.cinesNoSeleccionados = modelo.cinesNoSeleccionados.map(cine => {
+        return <SelectorMultipleDTO>{llave: cine.id, valor: cine.nombre};
+      });
+      
+      this.cinesSeleccionados = modelo.cinesSeleccionados.map(cine => {
+        return <SelectorMultipleDTO>{llave: cine.id, valor: cine.nombre};
+      });
+      this.generosSeleccionados = modelo.generosSeleccionados.map(genero => {
+        return <SelectorMultipleDTO>{llave: genero.id, valor: genero.nombre};
+      });
+      this.generosNoSeleccionados = modelo.generosNoSeleccionados.map(genero => {
+        return <SelectorMultipleDTO>{llave: genero.id, valor: genero.nombre};
+      });
+    })
+  }
+
+  generosSeleccionados!:SelectorMultipleDTO[];
+  generosNoSeleccionados!:SelectorMultipleDTO[];
+  cinesSeleccionados!:SelectorMultipleDTO[];
+  cinesNoSeleccionados!:SelectorMultipleDTO[];
 
   @Input({transform: numberAttribute})
   id!:number;
 
-  pelicula?: PeliculaDTO= {id:1, titulo:'Spider-Man', trailer:'ABC', fechaLanzamiento:new Date('2018-07-25'), poster: 'https://upload.wikimedia.org/wikipedia/en/f/f7/Inside_Out_2_poster.jpg?20240514232832'};
-  
-  actoresSeleccionados: actorAutoCompleteDTO[] = [
-    {id:2, nombre:'Tom Hanks', personaje:'Forrest Gump', foto:'https://m.media-amazon.com/images/M/MV5BMTQ2MjMwNDA3Nl5BMl5BanBnXkFtZTcwMTA2NDY3NQ@@._V1_FMjpg_UX1000_.jpg'}
-  ];
+  pelicula!: PeliculaDTO;
+  actoresSeleccionados!: actorAutoCompleteDTO[];
+  errores: string[] = []; 
+
+  private peliculasService = inject(PeliculasService);
+  private router = inject(Router);
 
   guardarCambios(pelicula: PeliculaCreacionDTO){
-    console.log('Editando pelicula', pelicula);
+    this.peliculasService.actualizar(this.id, pelicula).subscribe({
+      next: () => {
+        this.router.navigate(['/']);
+      },
+      error: err => {
+        const errores = extraerErrores(err);
+        this.errores = errores;
+      }
+    })
   }
 }

@@ -22,8 +22,9 @@
         <div>
           <p>{{pelicula.titulo | uppercase}}</p>
           <div>
-            <a mat-flat-button>Editar</a>
-            <button mat-flat-button type="button" (click)="remover(pelicula)" class="warn">
+            <a mat-flat-button [routerLink]="['/peliculas/editar', pelicula.id]">Editar</a>
+            <button mat-flat-button type="button" (confirm)="borrar(pelicula.id)" class="warn"
+              [swal]="{title:'Confirmación', text:'Deseas borrar el registro?', showCancelButton: true}">
               <mat-icon>delete</mat-icon>
               Borrar
             </button>

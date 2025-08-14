@@ -16,6 +16,14 @@ export class LandingPageComponent implements OnInit {
   private peliculasService = inject(PeliculasService);
   
   ngOnInit(): void {
+    this.cargarPeliculas();
+  }
+
+  peliculaBorrada(){
+    this.cargarPeliculas();
+  }
+
+  cargarPeliculas() {
     this.peliculasService.obtenerLandingPage().subscribe(modelo => {
       this.peliculasEnCines = modelo.enCines;
       this.peliculasProximosEstrenos = modelo.proximosEstrenos;

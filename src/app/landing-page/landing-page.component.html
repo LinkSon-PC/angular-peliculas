@@ -1,5 +1,5 @@
 <h2>En Cines</h2>
-<app-listado-peliculas [peliculas]="peliculasEnCines"/>
+<app-listado-peliculas [peliculas]="peliculasEnCines" (borrado)="peliculaBorrada()"/>
 
 <h2>Estrenos</h2>
-<app-listado-peliculas [peliculas]="peliculasProximosEstrenos"/>
+<app-listado-peliculas [peliculas]="peliculasProximosEstrenos" (borrado)="peliculaBorrada()"/>

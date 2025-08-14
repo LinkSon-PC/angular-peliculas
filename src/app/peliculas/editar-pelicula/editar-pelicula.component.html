@@ -1,6 +1,8 @@
 <h2>Editar película</h2>
 
-<app-formulario-peliculas 
+@if (cinesNoSeleccionados) {
+    <app-mostrar-errores [errores]="errores"></app-mostrar-errores>
+    <app-formulario-peliculas 
     [modelo]="pelicula"
     (posteoFormulario)="guardarCambios($event)"
     [cinesNoSeleccionados]="cinesNoSeleccionados"
@@ -8,4 +10,7 @@
     [generosSeleccionados]="generosSeleccionados"
     [generosNoSeleccionados]="generosNoSeleccionados"
     [actoresSeleccionados]="actoresSeleccionados">
-</app-formulario-peliculas>
+    </app-formulario-peliculas>
+}@else {
+    <app-cargando></app-cargando>
+}
