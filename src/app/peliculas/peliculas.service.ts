@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams, HttpResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { environment } from '../../environments/environment';
 import { Observable } from 'rxjs';
@@ -24,6 +24,11 @@ export class PeliculasService {
 
   public crearGet():Observable<PeliculasPostGetDTO>{
     return this.http.get<PeliculasPostGetDTO>(`${this.urlBase}/postget`);
+  }
+
+  public filtrar(valores: any): Observable<HttpResponse<PeliculaDTO[]>>{
+    const params = new HttpParams({fromObject: valores});
+    return this.http.get<PeliculaDTO[]>(`${this.urlBase}/filtrar`, {params, observe:'response'});
   }
 
   public crear(pelicula: PeliculaCreacionDTO): Observable<PeliculaDTO>{
