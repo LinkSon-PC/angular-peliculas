@@ -13,6 +13,8 @@ import { EditarCineComponent } from './cines/editar-cine/editar-cine.component';
 import { EditarPeliculaComponent } from './peliculas/editar-pelicula/editar-pelicula.component';
 import { FiltroPeliculasComponent } from './peliculas/filtro-peliculas/filtro-peliculas.component';
 import { DetallePeliculasComponent } from './peliculas/detalle-peliculas/detalle-peliculas.component';
+import { LoginComponent } from './seguridad/login/login.component';
+import { esAdminGuard } from './compartidos/guards/es-admin.guard';
 
 export const routes: Routes = [
     {
@@ -21,47 +23,58 @@ export const routes: Routes = [
     },
     {
         path: 'generos',
-        component: IndiceGenerosComponent
+        component: IndiceGenerosComponent,
+        canActivate: [esAdminGuard]
     },
     {
         path: 'generos/crear',
-        component: CrearGenerosComponent
+        component: CrearGenerosComponent,
+        canActivate: [esAdminGuard]
     },
     {
         path: 'generos/editar/:id',
-        component: EditarGeneroComponent
+        component: EditarGeneroComponent,
+        canActivate: [esAdminGuard]
     },
     {
         path: 'actores',
-        component: IndiceActoresComponent
+        component: IndiceActoresComponent,
+        canActivate: [esAdminGuard]
     },
     {
         path: 'actores/crear',
-        component: CrearActorComponent
+        component: CrearActorComponent,
+        canActivate: [esAdminGuard]
     },
     {
         path: 'actores/editar/:id',
-        component: EditarActorComponent
+        component: EditarActorComponent,
+        canActivate: [esAdminGuard]
     },
     {
         path: 'cines',
-        component: IndiceCinesComponent
+        component: IndiceCinesComponent,
+        canActivate: [esAdminGuard]
     },
     {
         path: 'cines/crear',
-        component: CrearCineComponent
+        component: CrearCineComponent,
+        canActivate: [esAdminGuard]
     },
     {
         path: 'cines/editar/:id',
-        component: EditarCineComponent
+        component: EditarCineComponent,
+        canActivate: [esAdminGuard]
     },
     {
         path: 'peliculas/crear',
-        component: CrearPeliculaComponent
+        component: CrearPeliculaComponent,
+        canActivate: [esAdminGuard]
     },
     {
         path: 'peliculas/editar/:id',
-        component: EditarPeliculaComponent
+        component: EditarPeliculaComponent,
+        canActivate: [esAdminGuard]
     },
     {
         path: 'peliculas/filtrar',
@@ -70,6 +83,10 @@ export const routes: Routes = [
     {
         path: 'peliculas/:id',
         component: DetallePeliculasComponent
+    },
+    {
+        path: 'login',
+        component: LoginComponent
     },
     {
         path: '**',
