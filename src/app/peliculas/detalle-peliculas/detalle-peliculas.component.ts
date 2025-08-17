@@ -7,10 +7,15 @@ import { RouterLink } from '@angular/router';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { Coordenada } from '../../compartidos/componentes/mapa/Coordenada';
 import { MapaComponent } from "../../compartidos/componentes/mapa/mapa.component";
+import { RatingService } from '../../rating/rating.service';
+import { SeguridadService } from '../../seguridad/seguridad.service';
+import Swal from 'sweetalert2';
+import { RatingComponent } from "../../compartidos/componentes/rating/rating.component";
+import { DecimalPipe } from '@angular/common';
 
 @Component({
   selector: 'app-detalle-peliculas',
-  imports: [CargandoComponent, MatChipsModule, RouterLink, MapaComponent],
+  imports: [CargandoComponent, MatChipsModule, RouterLink, MapaComponent, RatingComponent, DecimalPipe],
   templateUrl: './detalle-peliculas.component.html',
   styleUrl: './detalle-peliculas.component.css'
 })
@@ -20,6 +25,8 @@ export class DetallePeliculasComponent implements OnInit{
   id!:number;
 
   private peliculasService = inject(PeliculasService);
+  private seguridadService = inject(SeguridadService);
+  private ratingService = inject(RatingService);
   pelicula!: PeliculaDTO;
   sanitizer = inject(DomSanitizer);
   trailerURL!: SafeResourceUrl;
@@ -49,5 +56,16 @@ export class DetallePeliculasComponent implements OnInit{
     }
 
     return this.sanitizer.bypassSecurityTrustResourceUrl(`https://www.youtube.com/embed/${videoId}`);
+  }
+
+  puntuar(puntuacion: number){
+    if(!this.seguridadService.estaLogueado()){
+      Swal.fire("Error","Debes loguearte para poder votar por una pelicula","error");
+      return;
+    }
+
+    this.ratingService.puntuar(this.id, puntuacion).subscribe(() => {
+      Swal.fire("Exitoso","Su voto ha sido recibido","success");
+    })
   }
 }
