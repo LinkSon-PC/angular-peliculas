@@ -19,4 +19,18 @@
       <div><a mat-button routerLink="peliculas/crear">Crear Pelicula</a></div>
     </ng-container>
   </app-autorizado>
+
+  <div class="espacio"></div>
+
+  <app-autorizado style="display: inline;">
+    <ng-container autorizado>
+      <span>Hola, {{seguridadService.obtenerCampoJWT('email')}}</span>
+      <a mat-button (click)="seguridadService.logout()">Logout</a>
+    </ng-container>
+
+    <ng-container noAutorizado>
+      <a mat-button routerLink="login">Login</a>
+      <a mat-button routerLink="registro">Registro</a>
+    </ng-container>
+  </app-autorizado>
 </mat-toolbar>

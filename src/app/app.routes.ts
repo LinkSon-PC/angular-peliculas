@@ -15,6 +15,7 @@ import { FiltroPeliculasComponent } from './peliculas/filtro-peliculas/filtro-pe
 import { DetallePeliculasComponent } from './peliculas/detalle-peliculas/detalle-peliculas.component';
 import { LoginComponent } from './seguridad/login/login.component';
 import { esAdminGuard } from './compartidos/guards/es-admin.guard';
+import { RegistroComponent } from './seguridad/registro/registro.component';
 
 export const routes: Routes = [
     {
@@ -87,6 +88,10 @@ export const routes: Routes = [
     {
         path: 'login',
         component: LoginComponent
+    },
+    {
+        path: 'registro',
+        component: RegistroComponent
     },
     {
         path: '**',
