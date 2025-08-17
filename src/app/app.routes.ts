@@ -16,6 +16,7 @@ import { DetallePeliculasComponent } from './peliculas/detalle-peliculas/detalle
 import { LoginComponent } from './seguridad/login/login.component';
 import { esAdminGuard } from './compartidos/guards/es-admin.guard';
 import { RegistroComponent } from './seguridad/registro/registro.component';
+import { IndiceUsuariosComponent } from './seguridad/indice-usuarios/indice-usuarios.component';
 
 export const routes: Routes = [
     {
@@ -92,6 +93,11 @@ export const routes: Routes = [
     {
         path: 'registro',
         component: RegistroComponent
+    },
+    {
+        path: 'usuarios',
+        component: IndiceUsuariosComponent,
+        canActivate: [esAdminGuard]
     },
     {
         path: '**',
